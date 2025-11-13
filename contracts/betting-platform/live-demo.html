@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellar Betting Platform - LIVE DEMO</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            padding: 30px 0;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+        }
+
+        .demo-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .demo-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .problem-solution {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        .card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            border-left: 5px solid #dc3545;
+        }
+
+        .card.solution {
+            border-left-color: #28a745;
+        }
+
+        .card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .card li:before {
+            content: "❌";
+            position: absolute;
+            left: 0;
+        }
+
+        .card.solution li:before {
+            content: "✅";
+        }
+
+        .workflow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: linear-gradient(to right, #e3f2fd, #fff3e0, #e8f5e9);
+            border-radius: 10px;
+        }
+
+        .workflow-step {
+            text-align: center;
+            flex: 1;
+        }
+
+        .workflow-step .icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .workflow-step h4 {
+            font-size: 1.2em;
+            margin-bottom: 8px;
+            color: #667eea;
+        }
+
+        .workflow-step p {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .arrow {
+            font-size: 2em;
+            color: #667eea;
+            margin: 0 10px;
+        }
+
+        .live-demo-controls {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .demo-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .demo-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .demo-button:active {
+            transform: translateY(0);
+        }
+
+        .command-output {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .command-output.visible {
+            display: block;
+        }
+
+        .command-output .success {
+            color: #4ec9b0;
+        }
+
+        .command-output .info {
+            color: #569cd6;
+        }
+
+        .command-output .highlight {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-card .number {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .stat-card .label {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        .blockchain-link {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .blockchain-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 1.2em;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .blockchain-link a:hover {
+            text-decoration: underline;
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .tech-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+        }
+
+        .tech-card .icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .tech-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .comparison-table th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .comparison-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .comparison-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .highlight-box h3 {
+            font-size: 2em;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .highlight-box p {
+            font-size: 1.2em;
+            color: #555;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        .step-indicator {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎲 Stellar Betting Platform</h1>
+            <p>Trustless • Transparent • Automated</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Live Demo on Stellar Testnet</p>
+        </header>
+
+        <!-- PROBLEM STATEMENT -->
+        <div class="demo-section">
+            <h2>🎯 The Problem We're Solving</h2>
+            <div class="problem-solution">
+                <div class="card">
+                    <h3>❌ Traditional Betting Issues</h3>
+                    <ul>
+                        <li><strong>Trust Issues:</strong> Will the other person actually pay?</li>
+                        <li><strong>High Fees:</strong> Betting sites take 10-20% commission</li>
+                        <li><strong>Slow Payouts:</strong> Wait days for withdrawal approval</li>
+                        <li><strong>No Transparency:</strong> Can't verify if the system is fair</li>
+                        <li><strong>Centralized Control:</strong> Company can freeze accounts</li>
+                    </ul>
+                </div>
+                <div class="card solution">
+                    <h3>✅ Our Blockchain Solution</h3>
+                    <ul>
+                        <li><strong>Trustless:</strong> Smart contract guarantees payment</li>
+                        <li><strong>Low Fees:</strong> Only 2% platform fee</li>
+                        <li><strong>Instant Payouts:</strong> Automated in 3-5 seconds</li>
+                        <li><strong>Full Transparency:</strong> All bets visible on blockchain</li>
+                        <li><strong>Decentralized:</strong> Nobody can stop or censor</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- HOW IT WORKS -->
+        <div class="demo-section">
+            <h2>⚙️ How It Works</h2>
+            <div class="workflow">
+                <div class="workflow-step">
+                    <div class="icon">👤</div>
+                    <h4>Step 1: Create Bet</h4>
+                    <p>Alice stakes money on her prediction</p>
+                    <p style="color: #dc3545; font-weight: bold;">Money locked in smart contract</p>
+                </div>
+                <div class="arrow">→</div>
+                <div class="workflow-step">
+                    <div class="icon">👥</div>
+                    <h4>Step 2: Accept Bet</h4>
+                    <p>Bob stakes matching amount on opposite prediction</p>
+                    <p style="color: #dc3545; font-weight: bold;">Total pot escrowed safely</p>
+                </div>
+                <div class="arrow">→</div>
+                <div class="workflow-step">
+                    <div class="icon">👨‍⚖️</div>
+                    <h4>Step 3: Oracle Decides</h4>
+                    <p>Trusted source reports who won in real life</p>
+                    <p style="color: #dc3545; font-weight: bold;">Result verified</p>
+                </div>
+                <div class="arrow">→</div>
+                <div class="workflow-step">
+                    <div class="icon">💰</div>
+                    <h4>Step 4: Automated Payout</h4>
+                    <p>Winner gets 98% instantly</p>
+                    <p style="color: #28a745; font-weight: bold;">No human intervention!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- LIVE DEMO CONTROLS -->
+        <div class="demo-section">
+            <h2>🎬 Live Demo Controls</h2>
+            <div class="live-demo-controls">
+                <p style="margin-bottom: 20px; font-size: 1.1em; text-align: center;">
+                    Click buttons to simulate each step (commands run in terminal)
+                </p>
+                <div style="text-align: center;">
+                    <button class="demo-button" onclick="showStep1()">
+                        <span class="step-indicator">1</span> Check Platform Stats
+                    </button>
+                    <button class="demo-button" onclick="showStep2()">
+                        <span class="step-indicator">2</span> Create New Bet
+                    </button>
+                    <button class="demo-button" onclick="showStep3()">
+                        <span class="step-indicator">3</span> Bob Accepts Bet
+                    </button>
+                    <button class="demo-button" onclick="showStep4()">
+                        <span class="step-indicator">4</span> Resolve & Payout
+                    </button>
+                </div>
+                <div id="output1" class="command-output"></div>
+                <div id="output2" class="command-output"></div>
+                <div id="output3" class="command-output"></div>
+                <div id="output4" class="command-output"></div>
+            </div>
+
+            <div class="blockchain-link">
+                <p style="margin-bottom: 10px;">🔗 <strong>View Live on Blockchain Explorer:</strong></p>
+                <a href="https://stellar.expert/explorer/testnet/contract/CCXA35OLTO5NPF3ATU4QU5S7N74UQ4PCHV53NVMAIBZY43DSVO7YXU7T" target="_blank">
+                    <span>🔍</span> Open Stellar Expert (All transactions are PUBLIC!)
+                </a>
+            </div>
+        </div>
+
+        <!-- PLATFORM STATS -->
+        <div class="demo-section">
+            <h2>📊 Platform Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="label">Total Bets</div>
+                    <div class="number" id="totalBets">3</div>
+                    <div class="label">Created</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Total Volume</div>
+                    <div class="number">12M</div>
+                    <div class="label">Stroops</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Platform Fee</div>
+                    <div class="number">2%</div>
+                    <div class="label">Per Bet</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Settlement Time</div>
+                    <div class="number">3-5</div>
+                    <div class="label">Seconds</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TECHNOLOGY STACK -->
+        <div class="demo-section">
+            <h2>🔧 Technology Stack</h2>
+            <div class="tech-stack">
+                <div class="tech-card">
+                    <div class="icon">⚡</div>
+                    <h4>Stellar Blockchain</h4>
+                    <p>Fast, cheap, reliable blockchain network</p>
+                </div>
+                <div class="tech-card">
+                    <div class="icon">📜</div>
+                    <h4>Soroban Smart Contracts</h4>
+                    <p>Secure, immutable code in Rust</p>
+                </div>
+                <div class="tech-card">
+                    <div class="icon">💎</div>
+                    <h4>XLM Token</h4>
+                    <p>Native Stellar cryptocurrency</p>
+                </div>
+                <div class="tech-card">
+                    <div class="icon">🔒</div>
+                    <h4>Escrow System</h4>
+                    <p>Funds locked safely in contract</p>
+                </div>
+                <div class="tech-card">
+                    <div class="icon">🤖</div>
+                    <h4>Oracle Network</h4>
+                    <p>Real-world data verification</p>
+                </div>
+                <div class="tech-card">
+                    <div class="icon">⚙️</div>
+                    <h4>Automated Execution</h4>
+                    <p>No human intervention needed</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- COMPARISON -->
+        <div class="demo-section">
+            <h2>📈 Comparison with Traditional Betting</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Traditional Betting Sites</th>
+                        <th>Our Blockchain Platform</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Platform Fee</strong></td>
+                        <td>10-20%</td>
+                        <td style="color: #28a745; font-weight: bold;">2%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Payout Time</strong></td>
+                        <td>3-7 days</td>
+                        <td style="color: #28a745; font-weight: bold;">3-5 seconds</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Trust Required</strong></td>
+                        <td>Must trust company</td>
+                        <td style="color: #28a745; font-weight: bold;">Trustless (code guarantees)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Transparency</strong></td>
+                        <td>None (private database)</td>
+                        <td style="color: #28a745; font-weight: bold;">100% (public blockchain)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Censorship</strong></td>
+                        <td>Can freeze accounts</td>
+                        <td style="color: #28a745; font-weight: bold;">Censorship-resistant</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Transaction Cost</strong></td>
+                        <td>$2-5 per withdrawal</td>
+                        <td style="color: #28a745; font-weight: bold;">$0.0001 per bet</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- KEY FEATURES -->
+        <div class="demo-section">
+            <h2>🌟 Key Features</h2>
+            <div class="highlight-box">
+                <h3>🔒 TRUSTLESS ESCROW</h3>
+                <p>Your money is held in a smart contract that CANNOT be hacked, stolen, or frozen. Only the winner can receive the funds based on immutable code.</p>
+            </div>
+            <div class="highlight-box">
+                <h3>⚡ INSTANT AUTOMATED PAYOUTS</h3>
+                <p>When the oracle reports the result, payouts happen AUTOMATICALLY in 3-5 seconds. No waiting for approval, no manual processing!</p>
+            </div>
+            <div class="highlight-box">
+                <h3>🌍 FULLY TRANSPARENT</h3>
+                <p>Every bet, every transaction, every payout is recorded on the public Stellar blockchain. Anyone can verify and audit everything!</p>
+            </div>
+        </div>
+
+        <!-- USE CASES -->
+        <div class="demo-section">
+            <h2>💡 Real-World Use Cases</h2>
+            <div class="problem-solution">
+                <div class="card solution">
+                    <h3>🏀 Sports Betting</h3>
+                    <ul>
+                        <li>Bet on game outcomes</li>
+                        <li>Oracle: ESPN, official league</li>
+                        <li>Instant payout after game</li>
+                    </ul>
+                </div>
+                <div class="card solution">
+                    <h3>🌤️ Weather Predictions</h3>
+                    <ul>
+                        <li>Will it rain tomorrow?</li>
+                        <li>Oracle: Weather.com</li>
+                        <li>Verifiable real-world data</li>
+                    </ul>
+                </div>
+                <div class="card solution">
+                    <h3>💹 Financial Markets</h3>
+                    <ul>
+                        <li>Stock price predictions</li>
+                        <li>Oracle: Market data feeds</li>
+                        <li>Automated settlement</li>
+                    </ul>
+                </div>
+                <div class="card solution">
+                    <h3>🎮 Esports Tournaments</h3>
+                    <ul>
+                        <li>Bet on tournament winners</li>
+                        <li>Oracle: Tournament organizer</li>
+                        <li>Instant prize distribution</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SMART CONTRACT INFO -->
+        <div class="demo-section">
+            <h2>📋 Smart Contract Details</h2>
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; font-family: monospace;">
+                <p><strong>Contract ID:</strong> CCXA35OLTO5NPF3ATU4QU5S7N74UQ4PCHV53NVMAIBZY43DSVO7YXU7T</p>
+                <p><strong>Network:</strong> Stellar Testnet</p>
+                <p><strong>Token:</strong> Native XLM (wrapped)</p>
+                <p><strong>Language:</strong> Rust (Soroban SDK)</p>
+                <p><strong>Status:</strong> <span style="color: #28a745; font-weight: bold;">✅ LIVE & OPERATIONAL</span></p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showStep1() {
+            const output = document.getElementById('output1');
+            output.innerHTML = `
+<span class="info">$ stellar contract invoke --id betting --source-account alice --network testnet -- get_bet_count</span>
+
+<span class="success">ℹ️  Simulation identified as read-only.</span>
+<span class="highlight">3</span>
+
+<span class="success">✅ Platform has 3 total bets created!</span>
+            `;
+            output.classList.add('visible');
+            document.getElementById('totalBets').textContent = '3';
+        }
+
+        function showStep2() {
+            const output = document.getElementById('output2');
+            output.innerHTML = `
+<span class="info">$ stellar contract invoke --id betting --source-account alice --network testnet --send=yes -- create_bet</span>
+
+<span class="success">ℹ️  Signing transaction...</span>
+<span class="success">📅 Transfer: Alice → Contract = 2,000,000 stroops</span>
+<span class="success">📅 Event: bet_new emitted</span>
+<span class="highlight">Bet ID: 3 created successfully!</span>
+
+<span class="success">✅ Alice staked 2M stroops. Bet is now OPEN and waiting for opponent!</span>
+            `;
+            output.classList.add('visible');
+        }
+
+        function showStep3() {
+            const output = document.getElementById('output3');
+            output.innerHTML = `
+<span class="info">$ stellar contract invoke --id betting --source-account bob --network testnet --send=yes -- accept_bet</span>
+
+<span class="success">ℹ️  Signing transaction...</span>
+<span class="success">📅 Transfer: Bob → Contract = 2,000,000 stroops</span>
+<span class="success">📅 Event: bet_join emitted</span>
+<span class="highlight">Bob joined bet #3!</span>
+
+<span class="success">✅ Total pot: 4,000,000 stroops held in escrow. Bet is now ACTIVE!</span>
+            `;
+            output.classList.add('visible');
+        }
+
+        function showStep4() {
+            const output = document.getElementById('output4');
+            output.innerHTML = `
+<span class="info">$ stellar contract invoke --id betting --source-account alice --network testnet --send=yes -- resolve_bet</span>
+
+<span class="success">ℹ️  Signing transaction...</span>
+<span class="success">📅 Transfer: Contract → Bob = 3,920,000 stroops (98%)</span>
+<span class="success">📅 Transfer: Contract → Admin = 80,000 stroops (2%)</span>
+<span class="success">📅 Event: bet_win emitted</span>
+<span class="highlight">Bob declared winner!</span>
+
+<span class="success">✅ AUTOMATED PAYOUTS COMPLETE!</span>
+<span class="success">   Winner (Bob): +1,920,000 stroops profit</span>
+<span class="success">   Platform: +80,000 stroops fee</span>
+            `;
+            output.classList.add('visible');
+        }
+    </script>
+</body>
+</html>

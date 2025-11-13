@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P2P Betting Platform - Live Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        
+        .label {
+            font-weight: bold;
+            color: #555;
+        }
+        
+        .value {
+            color: #333;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .status-open {
+            background: #ffd700;
+            color: #333;
+        }
+        
+        .status-active {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .status-resolved {
+            background: #2196F3;
+            color: white;
+        }
+        
+        .status-cancelled {
+            background: #f44336;
+            color: white;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+        
+        .btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .workflow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .workflow-step {
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            margin: 10px;
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .workflow-step::after {
+            content: '→';
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2em;
+            color: #667eea;
+        }
+        
+        .workflow-step:last-child::after {
+            content: '';
+        }
+        
+        .workflow-step h3 {
+            color: #667eea;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        
+        .workflow-step p {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .feature {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        
+        .feature h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .example-bet {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid #2196F3;
+        }
+        
+        .payout-calc {
+            background: #f1f8e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        
+        .payout-calc h4 {
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #c7254e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎲 P2P Betting Platform</h1>
+        <p style="text-align: center; color: white; margin-bottom: 30px; font-size: 1.2em;">
+            Live on Stellar Testnet
+        </p>
+        
+        <!-- Contract Info -->
+        <div class="card">
+            <h2>📋 Contract Information</h2>
+            <div class="info-row">
+                <span class="label">Contract Address:</span>
+                <span class="value">CCXA35OLTO5NPF3ATU4QU5S7N74UQ4PCHV53NVMAIBZY43DSVO7YXU7T</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Network:</span>
+                <span class="value">Stellar Testnet</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Wasm Hash:</span>
+                <span class="value">23ebe13e0ca64d4ccb1141fe9f6c1bb92f83f390b37a02c9d739c3dd00ea8a90</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Platform Fee:</span>
+                <span class="value">2% of winning pot</span>
+            </div>
+            <div style="margin-top: 20px; text-align: center;">
+                <a href="https://stellar.expert/explorer/testnet/contract/CCXA35OLTO5NPF3ATU4QU5S7N74UQ4PCHV53NVMAIBZY43DSVO7YXU7T" 
+                   target="_blank" class="btn">
+                    View on Stellar Expert →
+                </a>
+                <a href="https://github.com/stellar/soroban-examples" target="_blank" class="btn btn-secondary">
+                    View Source Code
+                </a>
+            </div>
+        </div>
+        
+        <!-- How It Works -->
+        <div class="card">
+            <h2>🔄 How It Works</h2>
+            <div class="workflow">
+                <div class="workflow-step">
+                    <h3>1️⃣ Create</h3>
+                    <p>Alice creates a bet and stakes XLM</p>
+                </div>
+                <div class="workflow-step">
+                    <h3>2️⃣ Accept</h3>
+                    <p>Bob accepts and matches the stake</p>
+                </div>
+                <div class="workflow-step">
+                    <h3>3️⃣ Escrow</h3>
+                    <p>Both funds locked in smart contract</p>
+                </div>
+                <div class="workflow-step">
+                    <h3>4️⃣ Resolve</h3>
+                    <p>Oracle declares the winner</p>
+                </div>
+                <div class="workflow-step">
+                    <h3>5️⃣ Payout</h3>
+                    <p>Winner gets 98%, platform 2%</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Live Example -->
+        <div class="card">
+            <h2>🎯 Live Example - Bet #0</h2>
+            <div class="example-bet">
+                <div class="info-row">
+                    <span class="label">Description:</span>
+                    <span class="value">Lakers_Win</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Creator:</span>
+                    <span class="value">Alice (GA7ZLEO3...BDEO5LW)</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Opponent:</span>
+                    <span class="value">Bob (GCY7CS76...XNA2Y5B)</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Amount Each:</span>
+                    <span class="value">1,000,000 stroops (0.1 XLM)</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Status:</span>
+                    <span class="status-badge status-resolved">Resolved</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Winner:</span>
+                    <span class="value">Bob 🏆</span>
+                </div>
+            </div>
+            
+            <div class="payout-calc">
+                <h4>💰 Payout Breakdown</h4>
+                <div class="info-row">
+                    <span class="label">Total Pot:</span>
+                    <span class="value">2,000,000 stroops (0.2 XLM)</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Bob (Winner):</span>
+                    <span class="value" style="color: #4CAF50; font-weight: bold;">1,960,000 stroops (98%)</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Platform Fee:</span>
+                    <span class="value" style="color: #ff9800;">40,000 stroops (2%)</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Alice (Loser):</span>
+                    <span class="value" style="color: #f44336;">0 stroops</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Features -->
+        <div class="card">
+            <h2>✨ Key Features</h2>
+            <div class="feature-grid">
+                <div class="feature">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure Escrow</h3>
+                    <p>Funds locked in smart contract until resolution</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Payouts</h3>
+                    <p>Automated settlement in seconds</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Oracle-Based</h3>
+                    <p>Trusted oracle resolves real-world outcomes</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💎</div>
+                    <h3>Low Fees</h3>
+                    <p>Only 2% platform fee on winnings</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Transparent</h3>
+                    <p>All transactions on-chain and verifiable</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🚫</div>
+                    <h3>Cancel Anytime</h3>
+                    <p>Full refund if no opponent joins</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Try It -->
+        <div class="card">
+            <h2>🚀 Try It Yourself</h2>
+            <div class="highlight">
+                <p><strong>Prerequisites:</strong></p>
+                <ul style="margin: 10px 0 0 20px;">
+                    <li>Stellar CLI installed</li>
+                    <li>Testnet account with XLM</li>
+                    <li>Terminal access</li>
+                </ul>
+            </div>
+            
+            <h3 style="color: #667eea; margin: 20px 0 10px 0;">Create a Bet</h3>
+            <pre style="background: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto;">stellar contract invoke \
+  --id betting \
+  --source-account alice \
+  --network testnet \
+  --send=yes \
+  -- create_bet \
+  --creator &lt;YOUR_ADDRESS&gt; \
+  --amount 10000000 \
+  --token CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC \
+  --description "Your_Bet" \
+  --oracle &lt;ORACLE_ADDRESS&gt;</pre>
+            
+            <h3 style="color: #667eea; margin: 20px 0 10px 0;">Accept a Bet</h3>
+            <pre style="background: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto;">stellar contract invoke \
+  --id betting \
+  --source-account bob \
+  --network testnet \
+  --send=yes \
+  -- accept_bet \
+  --bet-id &lt;BET_ID&gt; \
+  --opponent &lt;YOUR_ADDRESS&gt;</pre>
+            
+            <div style="margin-top: 20px; text-align: center;">
+                <a href="https://developers.stellar.org/docs/build/smart-contracts" target="_blank" class="btn">
+                    Read Documentation
+                </a>
+            </div>
+        </div>
+        
+        <!-- Stats -->
+        <div class="card">
+            <h2>📊 Platform Statistics</h2>
+            <div class="feature-grid">
+                <div class="feature">
+                    <div class="feature-icon">🎲</div>
+                    <h3>Total Bets</h3>
+                    <p style="font-size: 2em; font-weight: bold; color: #667eea;">2</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">✅</div>
+                    <h3>Resolved</h3>
+                    <p style="font-size: 2em; font-weight: bold; color: #4CAF50;">1</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">❌</div>
+                    <h3>Cancelled</h3>
+                    <p style="font-size: 2em; font-weight: bold; color: #f44336;">1</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">⏳</div>
+                    <h3>Open</h3>
+                    <p style="font-size: 2em; font-weight: bold; color: #ffd700;">0</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer style="text-align: center; color: white; margin-top: 30px; padding: 20px;">
+            <p>Built with ❤️ on Stellar Soroban</p>
+            <p style="margin-top: 10px;">
+                <a href="https://stellar.org" target="_blank" style="color: white; text-decoration: none;">
+                    Learn More About Stellar →
+                </a>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
